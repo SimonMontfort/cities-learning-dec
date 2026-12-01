@@ -34,9 +34,9 @@ theme_SM <- function(){
 }
 
 # ── 0. Load data ──────────────────────────────────────────────────────────────
-setwd("/Users/simon/Documents/repo/cities-learning-dec")
+setwd(here::here())  # repo root, wherever the repo lives
 
-data/database/case_selection_and_literature.xlsx
+# data/database/case_selection_and_literature.xlsx
 
 ucdb <- read_xlsx("data/database/case_selection_and_literature.xlsx",
                   sheet = 2, na = c("", "#N/A"))

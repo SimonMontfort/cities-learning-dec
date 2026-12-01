@@ -14,7 +14,7 @@ R.version
 # version.string R version 4.3.2 (2023-10-31)
 # nickname       Eye Holes
 
-setwd("/Users/simon/Documents/repo/cities-learning-dec")
+setwd(here::here())  # repo root, wherever the repo lives
 
 library(arrow)       # For reading/writing parquet files
 library(dplyr)       # For data manipulation

@@ -7,7 +7,7 @@ library(patchwork)
 library(countrycode)
 
 # ── 0. Paths ──────────────────────────────────────────────────────────────────
-setwd("/Users/simon/Documents/repo/cities-learning-dec")
+setwd(here::here())  # repo root, wherever the repo lives
 
 # ── 1. Load ucdb ──────────────────────────────────────────────────────────────
 ucdb <- read_xlsx(

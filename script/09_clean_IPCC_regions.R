@@ -18,7 +18,7 @@ R.version
 
 rm(list = ls())
 
-setwd("/Users/simon/Documents/repo/cities-learning-dec")
+setwd(here::here())  # repo root, wherever the repo lives
 
 library(sf)
 library(tmap)
@@ -104,26 +104,29 @@ joined_data %>%
   as.data.frame() %>% 
   dplyr::select(GC_UCN_MAI_2025, GC_CNT_GAD_2025)
 
-tmap_mode("view")
-# 2. Plot with tmap
-tm_shape(st_make_valid(ipcc_cont)) +
-  tm_polygons(col = "grey90") +
-  tm_shape(st_buffer(ipcc_cont, 10000)) +
-  tm_polygons(alpha = .2, col = "red") +
-  tm_shape(joined_data) +
-  tm_dots(
-    col = "region_missing",
-    palette = c("blue", "red"),  # FALSE = blue (has region), TRUE = red (NA)
-    labels = c("Region present", "Region missing"),
-    title = "Region assigned?",
-    size = 0.1
-  ) +
-  tm_layout(
-    legend.outside = TRUE,
-    main.title = "Urban Centers with and without IPCC Region",
-    main.title.size = 1.2
-  ) + 
-  tmap_options(check.and.fix = TRUE)
+# visual check only: skipped in batch runs
+if (interactive()) {
+  tmap_mode("view")
+  # 2. Plot with tmap
+  print(tm_shape(st_make_valid(ipcc_cont)) +
+    tm_polygons(col = "grey90") +
+    tm_shape(st_buffer(ipcc_cont, 10000)) +
+    tm_polygons(alpha = .2, col = "red") +
+    tm_shape(joined_data) +
+    tm_dots(
+      col = "region_missing",
+      palette = c("blue", "red"),  # FALSE = blue (has region), TRUE = red (NA)
+      labels = c("Region present", "Region missing"),
+      title = "Region assigned?",
+      size = 0.1
+    ) +
+    tm_layout(
+      legend.outside = TRUE,
+      main.title = "Urban Centers with and without IPCC Region",
+      main.title.size = 1.2
+    ) + 
+    tmap_options(check.and.fix = TRUE))
+}
 
 
 ##########################

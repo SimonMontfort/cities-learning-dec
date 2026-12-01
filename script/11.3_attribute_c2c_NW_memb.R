@@ -60,6 +60,7 @@ theme_SM <- function(){
 }
 
 # ── 1. Load data ──────────────────────────────────────────────────────────────
+setwd(here::here())  # repo root, wherever the repo lives
 load("data/ClimActor/contextuals.rda")
 
 # Entity-level exclusions:
@@ -83,7 +84,7 @@ contextuals_v100 <- contextuals_v100 %>%
   filter(entity_type == "City") %>%
   filter(!normalise(name) %in% ctx_not_city)
 
-load_key_dict()
+# load_key_dict()  # downloads the ClimActor key dictionary from GitHub; not used below
 
 ghsl <- st_read("data/GHS_UCDB_GLOBE_R2024A_V1_0/GHS_UCDB_GLOBE_R2024A_small.gpkg") %>%
   as_tibble() %>%
