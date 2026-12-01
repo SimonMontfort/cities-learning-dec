@@ -34,8 +34,8 @@ theme_SM <- function(){
 # ── 0. Load data ──────────────────────────────────────────────────────────────
 setwd("/Users/simon/Documents/repo/cities-learning-dec")
 
-ucdb <- read_xlsx("data/case_selection/case_selection_and_literature.xlsx",
-                  sheet = 1, na = c("", "#N/A"))
+ucdb <- read_xlsx("data/database/case_selection_and_literature.xlsx",
+                  sheet = 2, na = c("", "#N/A"))
 cclw <- read_csv("data/CCLW/cclw-2026-04-21.csv", show_col_types = FALSE)
 
 # ── 1. Document-type classification ───────────────────────────────────────────

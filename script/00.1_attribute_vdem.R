@@ -8,14 +8,43 @@ library(patchwork)
 # devtools::install_github("vdeminstitute/vdemdata")
 library(vdemdata)
 
+theme_SM <- function(){
+  theme_light() +
+    theme(
+      panel.grid        = element_blank(),
+      panel.border      = element_rect(colour = "grey50", fill = NA, linewidth = .5),
+      strip.placement   = "outside",
+      text              = element_text(size = 12),
+      axis.text.x       = element_text(colour = "grey30", angle = 45, hjust = 1, vjust = 1),
+      axis.text.y       = element_text(colour = "grey30"),
+      axis.ticks.length = unit(.2, "cm"),
+      axis.ticks        = element_line(colour = "grey50", linewidth = .5),
+      strip.background  = element_rect(fill = "white"),
+      strip.text        = element_text(colour = "black"),
+      strip.clip        = "off",
+      legend.text       = element_text(size = 7),
+      legend.key.size   = unit(.4, "cm"),
+      legend.position   = c(0.9, .05),
+      legend.margin     = margin(rep(2, 4)),
+      legend.title      = element_blank(),
+      legend.justification = c(1, 0),
+      legend.background = element_rect(fill = "white", size = .3,
+                                       linetype = "solid", colour = "grey")
+    )
+}
+
 # ── 0. Load data ──────────────────────────────────────────────────────────────
 setwd("/Users/simon/Documents/repo/cities-learning-dec")
 
-ucdb <- read_xlsx("data/case_selection/case_selection_and_literature.xlsx",
-                  sheet = 1, na = c("", "#N/A"))
+data/database/case_selection_and_literature.xlsx
+
+ucdb <- read_xlsx("data/database/case_selection_and_literature.xlsx",
+                  sheet = 2, na = c("", "#N/A"))
 
 data("vdem")
 vdem <- vdem |> as_tibble()
+
+
 
 # ── 1. Most recent non-NA observation per country ─────────────────────────────
 # v2x_feduni: federalism/unitarism index (0-1), subnational authority dispersion

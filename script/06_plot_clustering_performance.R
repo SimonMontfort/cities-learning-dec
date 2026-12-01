@@ -27,6 +27,7 @@ library(tidyr)
 library(stringr)
 library(ggsci)
 library(scales)
+library(ggpubr)
 
 setwd("/Users/simon/Documents/repo/cities-learning-dec")
 

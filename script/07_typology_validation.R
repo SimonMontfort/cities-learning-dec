@@ -9,6 +9,7 @@ library(knitr)
 library(effsize)
 library(showtext)
 library(patchwork)
+library(sf)
 
 ### ─────────────────────────────────────────────────────────────
 ### 1. Load DATA
@@ -115,7 +116,7 @@ ghsl_inc <- ghsl %>%
   ) %>%
   select(city_id, income_group, income_group4)
 
-soft_probs <- readxl::read_xlsx("data/case_selection/data_base_clean.xlsx", sheet = 2) %>%
+soft_probs <- readxl::read_xlsx("data/database/data_base_clean.xlsx", sheet = 2) %>%
   filter(main_or_mixed_type == "main type") %>%
   select(city_id, cluster_name,
          p1 = `assignment_probability: Type 1`,

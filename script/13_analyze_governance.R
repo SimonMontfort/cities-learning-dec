@@ -11,8 +11,8 @@ setwd("/Users/simon/Documents/repo/cities-learning-dec")
 
 # ── 1. Load ucdb ──────────────────────────────────────────────────────────────
 ucdb <- read_xlsx(
-  "data/case_selection/case_selection_and_literature.xlsx",
-  sheet = 1, na = c("", "#N/A")
+  "data/database/case_selection_and_literature.xlsx",
+  sheet = 2, na = c("", "#N/A")
 ) %>%
   select(city_id, country_name, cluster_name, region)
 

@@ -6,39 +6,8 @@ library(stringr)
 library(stringi)
 library(countrycode)
 
-# ── 0. Load data ──────────────────────────────────────────────────────────────
-load("/Users/simon/Documents/repo/ClimActor/data/contextuals.rda")
 
-# Entity-level exclusions:
-#   - entity_type != "City": removes regions, states, provinces
-#   - ctx_not_city: ClimActor entries mislabelled as City (counties, regions)
-#   - ctx_bad_coords: entries whose coordinates are demonstrably wrong and
-#     cause spatial mismatches (verified case-by-case)
-ctx_not_city <- c(
-  "lancashire, uk",   # county, mislabelled City
-  "dane county, wi"   # county, mislabelled City
-)
-
-ctx_bad_coords <- tribble(
-  ~norm_name,  ~norm_country,
-  "holon",     "israel",       # Israeli city geocoded to Spain (Oviedo polygon)
-  "xalapa",    "mexico"        # Xalapa coords fall inside Pachuca GHSL polygon
-)
-
-contextuals_v100 <- contextuals_v100 %>%
-  as_tibble() %>%
-  filter(entity_type == "City") %>%
-  filter(!normalise(name) %in% ctx_not_city)
-
-load_key_dict()
-
-ghsl <- st_read("/Users/simon/Documents/repo/cities-learning-dec/data/GHS_UCDB_GLOBE_R2024A_V1_0/GHS_UCDB_GLOBE_R2024A_small.gpkg") %>%
-  as_tibble() %>%
-  select(ID_UC_G0, GC_UCN_MAI_2025, GC_CNT_GAD_2025, geom)
-
-cat(sprintf("ClimActor city entries (after exclusions): %d\n", nrow(contextuals_v100)))
-
-# ── 1. Helpers ────────────────────────────────────────────────────────────────
+# ── 0. Helpers ────────────────────────────────────────────────────────────────
 count_initiatives <- function(x) {
   map_int(x, function(s) {
     if (is.na(s) || s == "") return(0L)
@@ -64,6 +33,64 @@ normalise <- function(x) {
     str_to_lower() |>
     str_trim()
 }
+
+theme_SM <- function(){
+  theme_light() +
+    theme(
+      panel.grid        = element_blank(),
+      panel.border      = element_rect(colour = "grey50", fill = NA, linewidth = .5),
+      strip.placement   = "outside",
+      text              = element_text(size = 12),
+      axis.text.x       = element_text(colour = "grey30", angle = 45, hjust = 1, vjust = 1),
+      axis.text.y       = element_text(colour = "grey30"),
+      axis.ticks.length = unit(.2, "cm"),
+      axis.ticks        = element_line(colour = "grey50", linewidth = .5),
+      strip.background  = element_rect(fill = "white"),
+      strip.text        = element_text(colour = "black"),
+      strip.clip        = "off",
+      legend.text       = element_text(size = 7),
+      legend.key.size   = unit(.4, "cm"),
+      legend.position   = c(0.9, .05),
+      legend.margin     = margin(rep(2, 4)),
+      legend.title      = element_blank(),
+      legend.justification = c(1, 0),
+      legend.background = element_rect(fill = "white", size = .3,
+                                       linetype = "solid", colour = "grey")
+    )
+}
+
+# ── 1. Load data ──────────────────────────────────────────────────────────────
+load("data/ClimActor/contextuals.rda")
+
+# Entity-level exclusions:
+#   - entity_type != "City": removes regions, states, provinces
+#   - ctx_not_city: ClimActor entries mislabelled as City (counties, regions)
+#   - ctx_bad_coords: entries whose coordinates are demonstrably wrong and
+#     cause spatial mismatches (verified case-by-case)
+ctx_not_city <- c(
+  "lancashire, uk",   # county, mislabelled City
+  "dane county, wi"   # county, mislabelled City
+)
+
+ctx_bad_coords <- tribble(
+  ~norm_name,  ~norm_country,
+  "holon",     "israel",       # Israeli city geocoded to Spain (Oviedo polygon)
+  "xalapa",    "mexico"        # Xalapa coords fall inside Pachuca GHSL polygon
+)
+
+contextuals_v100 <- contextuals_v100 %>%
+  as_tibble() %>%
+  filter(entity_type == "City") %>%
+  filter(!normalise(name) %in% ctx_not_city)
+
+load_key_dict()
+
+ghsl <- st_read("data/GHS_UCDB_GLOBE_R2024A_V1_0/GHS_UCDB_GLOBE_R2024A_small.gpkg") %>%
+  as_tibble() %>%
+  select(ID_UC_G0, GC_UCN_MAI_2025, GC_CNT_GAD_2025, geom)
+
+cat(sprintf("ClimActor city entries (after exclusions): %d\n", nrow(contextuals_v100)))
+
 
 # ── 2. Diagnostic helpers ─────────────────────────────────────────────────────
 inspect_city <- function(norm_name, iso3 = NULL) {

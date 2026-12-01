@@ -20,22 +20,35 @@ rm(list = ls())
 setwd("/Users/simon/Documents/repo/cities-learning-dec")
 
 library(dplyr)
+library(tidyr)
 library(arrow)
 library(stringi)
 library(openxlsx2)
+library(readr)
 
 ################################################################################
 # load data
 ################################################################################
 
-# oa data
 file_names <- list.files(
-  path = "/Users/simon/Documents/repo/cities-learning/data/OpenAlex/05_deduplicated",
-  pattern = "^city_works_df_NA_abstr_added_dedup_\\d+\\.csv$",
+  path = "data/OpenAlex/05_deduplicated",
+  pattern = "^city_works_df_NA_abstr_added_dedup_\\d+\\.parquet\\.zip$",
   full.names = TRUE
 )
-df_list <- lapply(file_names, read.csv)
-oa <- do.call(rbind, df_list) %>% as_tibble()
+
+# Optional: Sort numerically 
+file_num <- as.numeric(gsub(".*_(\\d+)\\.parquet\\.zip$", "\\1", file_names))
+file_names <- file_names[order(file_num)]
+
+df_list <- lapply(file_names, function(zip_path) {
+  # Extract to a temporary folder so arrow can seek/read the Parquet footer reliably
+  extracted_file <- unzip(zip_path, exdir = tempdir())
+  on.exit(unlink(extracted_file)) # Automatically delete temp file once read
+  
+  read_parquet(extracted_file[1])
+})
+
+oa <- bind_rows(df_list)
 
 # studies per city
 clean_places <- read.csv("data/geoparser/clean_places_augmented.csv") %>% as_tibble()
@@ -132,10 +145,10 @@ cleaned_case_studies <- case_studies_clean %>%
   )
 
 # Load the workbook
-wb <- wb_load("data/case_selection/case_selection_and_literature.xlsx")
+wb <- wb_load("data/database/case_selection_and_literature.xlsx")
 
 wb$add_worksheet("Case study literature")
 wb$add_data(sheet = "Case study literature", x = cleaned_case_studies)
 
 # Save the workbook with both sheets
-wb$save("data/case_selection/case_selection_and_literature.xlsx")
+wb$save("data/database/case_selection_and_literature.xlsx")

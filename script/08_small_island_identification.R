@@ -142,7 +142,7 @@ cities_on_isolated_island_ids <- cities_on_isolated_island_ids[!cities_on_isolat
 ################################################################################
 # SIDS
 ################################################################################
-sids <- read.csv("data/islands/global_islands_db/SIDS/SIDS.csv")
+sids <- read.csv("data/islands/SIDS/SIDS.csv")
 library(countrycode)
 
 sids <- sids %>% 

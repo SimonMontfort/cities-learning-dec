@@ -4,7 +4,7 @@ library(sf)
 # ── Data ──────────────────────────────────────────────────────────────────────
 setwd("/Users/simon/Documents/repo/cities-learning-dec")
 
-types <- readxl::read_xlsx("data/case_selection/data_base_clean.xlsx", sheet = 2)
+types <- readxl::read_xlsx("data/database/data_base_clean.xlsx", sheet = 2)
 
 ghsl <- read_sf("data/GHS_UCDB_GLOBE_R2024A_V1_0/GHS_UCDB_GLOBE_R2024A_small.gpkg") |>
   as.data.frame() |>
@@ -552,7 +552,5 @@ p_overlap <- (p_ov3 | p_ov1) / (p_ov2 | p_ov4) +
 
 p_overlap
 
-# ggsave("p_overlap.pdf", p_overlap, width = 16, height = 5)
 ggsave(p_overlap, file = "plots/p_overlap.pdf", width = 10, height = 10)
-# 
 # # ggsave("p_overlap.pdf", p_overlap, width = 12, height = 5)

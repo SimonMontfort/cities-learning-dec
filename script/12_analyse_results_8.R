@@ -50,7 +50,7 @@ world <- ne_countries(scale = "medium", returnclass = "sf")
 bb <- ne_download(type = "wgs84_bounding_box", category = "physical", returnclass = "sf") 
 
 # oa data
-oa <- readxl::read_xlsx("data/case_selection/case_selection_and_literature.xlsx", sheet = 2)
+oa <- readxl::read_xlsx("data/database/case_selection_and_literature.xlsx", sheet = 3)
 
 # studies per city
 clean_places <- read.csv("data/geoparser/clean_places_augmented.csv")
@@ -459,7 +459,7 @@ to_label <- desc_geo %>%
   arrange(-mean_prob) %>% 
   slice_max(mean_prob, n = 3)
 
-write.csv(to_label %>% as.data.frame() %>% select(ID_UC_G0, cluster_name, Region, GC_UCN_MAI_2025, GC_CNT_GAD_2025, mean_prob, n_studies), "data/case_selection/three_representative_cities_per_regions.csv")
+write.csv(to_label %>% as.data.frame() %>% select(ID_UC_G0, cluster_name, Region, GC_UCN_MAI_2025, GC_CNT_GAD_2025, mean_prob, n_studies), "data/database/three_representative_cities_per_regions.csv")
 
 to_label %>% select(ID_UC_G0, GC_UCN_MAI_2025, GC_CNT_GAD_2025, Region, cluster_name)
 
@@ -1270,6 +1270,7 @@ fig1_bc <- ggarrange(p_attr_cluster_bar,
 
 fig1 <- ggarrange(base, fig1_bc, labels = c("a", ""), widths = c(1.4,1))
 ggsave(fig1, file = "plots/fig1.pdf", width = 10, height = 10)
+ggsave(fig1, file = "plots/fig1.eps", width = 10, height = 10, device = "eps")
 
 c1 <- plot_grid(p1, p2, ncol = 1, align = "v")
 c2 <- plot_grid(p3, p4, ncol = 1, align = "v")
@@ -1341,95 +1342,6 @@ clust_probs %>%
   filter(GC_UCN_MAI_2025 %in% c("Santiago de Cuba", "Cartagena", "Mombasa", "Cancún", "Basra", "Makassar", "Berlin", "Melbourne", "Louisville", "Chongqing")) %>% 
   select(GC_UCN_MAI_2025, GC_CNT_GAD_2025, mean_prob, cluster_name, secondary_cluster_name) %>% 
   arrange(GC_UCN_MAI_2025, -mean_prob) %>% as.data.frame()
-
-################################################################################
-# distributions by types
-################################################################################
-# 
-# # pick your percentiles
-# lower_p <- 0.0025   
-# upper_p <- 0.9975  
-# 
-# facet_limits <- box_plot_add_covs_dat %>%
-#   group_by(variable) %>%
-#   summarize(
-#     ymin = quantile(normalized_value, lower_p, na.rm = TRUE),
-#     ymax = quantile(normalized_value, upper_p, na.rm = TRUE)
-#   )
-# facet_limits
-# 
-# y_scales <- lapply(seq_len(nrow(facet_limits)), function(i) {
-#   scale_y_continuous(limits = c(facet_limits$ymin[i], facet_limits$ymax[i]))
-# })
-# 
-# 
-# Compute means by cluster and variable
-# means_df <- box_plot_add_covs_dat %>%
-#   group_by(clustering, cluster_name, variable) %>%
-#   summarise(mean_val = mean(normalized_value, na.rm = TRUE), .groups = "drop") 
-# 
-# scales <- list(
-#   # Here you have to specify all the scales, one for each facet row in your case
-#   scale_y_continuous(limits = c(0, 10)),
-#   scale_y_continuous(limits = c(0, 10)),
-#   scale_y_continuous(limits = c(0, 10)),
-#   scale_y_continuous(limits = c(-2, 17))
-# )
-# 
-# show_legend <- cluster == "Mega all in"
-# 
-# p_box_characteristics <- box_plot_add_covs_dat %>% 
-#   ggplot(aes(x = cluster_name, y = normalized_value)) +
-#   geom_hline(yintercept = 1, lty = 2) +
-#   geom_violin(alpha = 0.5, color = NA, scale = "width", aes(fill = cluster_name), trim = TRUE) +
-#   geom_boxplot(width = 0.15, outlier.size = 0.5, color = "grey", outliers = F, aes(fill = cluster_name)) +
-#   scale_fill_manual(values = c(
-#     "Type 1" = "#E41A1C",
-#     "Type 2" = "#377EB8",
-#     "Type 3" = "#DAA520",
-#     "Type 4" = "#984EA3")) +
-#   geom_point(
-#     data = means_df,
-#     aes(x = cluster_name, y = mean_val, shape = "Mean value by type"),
-#     size = 2, fill = "darkred", color = "black", inherit.aes = FALSE
-#   ) +
-#   geom_label(
-#     data = means_df,
-#     aes(x = cluster_name, y = mean_val, label = round(mean_val, 2)),
-#     vjust = -0.3, size = 2.2, fill = "white", color = "black",      # color of the label text and border
-#     label.size = 0, alpha = 0.7, inherit.aes = FALSE
-#   ) + 
-#   scale_shape_manual(values = c("Mean value by type" = 21), name = "") +
-#   facet_wrap(.~variable, scales = "free") +
-#   ggh4x::facetted_pos_scales(
-#     y = y_scales
-#   ) +
-#   coord_flip() +
-#   theme_SM() +
-#   theme(
-#     axis.text.x = element_text(angle = 25, hjust = 1),
-#     legend.position = c(.85,.1),
-#     legend.justification = "left",
-#     legend.box.just = "left", 
-#     legend.box.background = element_rect(color = "grey", size = 0.2),
-#     legend.box.margin = margin(rep(2, 4)),
-#     legend.background = element_blank(),
-#     legend.spacing.y = unit(0.01, "lines"),
-#     legend.box = "vertical",
-#     legend.direction = "vertical",
-#     axis.text = element_text(size = 12),
-#     axis.title = element_text(size = 12),
-#     strip.text = element_text(size = 12),
-#     plot.margin = margin(c(-6,3,-2,3), "cm")
-#   ) +
-#   labs(
-#     x = "",
-#     y = "Normalized value",
-#     title = ""
-#   ) + 
-#   guides(fill=guide_legend(ncol=2))
-# p_box_characteristics
-# ggsave(p_box_characteristics, file = "plots/p_box_characteristics.pdf", height = 7, width = 10)
 
 ##################################################################
 # examples
@@ -1665,11 +1577,6 @@ case_ex <- case_ex %>%
               arrange(-mean_prob) %>% 
               slice(1), by = c("city_id" = "GHS_urban_area_id")) %>% 
   filter(!is.na(solution_type)) 
-
-# 
-# clim_sol <- case_ex %>% 
-#   group_by(`Services/Provisions`, solution_type, wg_ipcc) %>% 
-#   filter(!duplicated(solution_name_merged))
 
 
 examples_dat <- ghsl %>%
@@ -2066,159 +1973,7 @@ p_pop_and_city_share_cont <- ggarrange(
 ggsave("plots/p_pop_and_city_share_cont.pdf", p_pop_and_city_share_cont, height = 10, width = 8)
 
 
-# ################################################################################
-# # evidence growth by group
-# ################################################################################
-# 
-# clust_with_topics <- clust %>%
-#   left_join(clean_places, by = c("GHS_urban_area_id" = "city_id")) %>%
-#   left_join(oa %>% select(OpenAlex_article_id, abstract, publication_year), by = c("id" = "OpenAlex_article_id")) %>%
-#   as_tibble()
-# 
-# # Assign IPCC phases
-# data_phase <- clust_with_topics %>%
-#   mutate(
-#     publication_year = as.numeric(publication_year),
-#     phase = case_when(
-#       publication_year < 1990 ~ "AR1",
-#       publication_year > 1990 & publication_year <= 1995 ~ "AR2",
-#       publication_year > 1995 & publication_year <= 2001 ~ "AR3",
-#       publication_year > 2001 & publication_year <= 2007 ~ "AR4",
-#       publication_year > 2007 & publication_year <= 2014 ~ "AR5",
-#       publication_year > 2014 & publication_year <= 2022 ~ "AR6"
-#     )
-#   ) 
-# 
-# # Aggregate: n_studies per phase per cluster and Region
-# growth_by_phase <- data_phase %>%
-#   filter(!is.na(phase)) %>%
-#   group_by(phase, cluster_name, Region) %>%
-#   summarise(n_studies = n(), .groups = "drop") %>%
-#   mutate(phase = factor(phase, levels = c("AR1", "AR2", "AR3", "AR4", "AR5", "AR6"))) %>%
-#   arrange(cluster_name, Region, phase) %>%
-#   group_by(cluster_name, Region) %>%
-#   mutate(
-#     baseline = first(n_studies),  # for normalized growth
-#     norm_growth = n_studies / baseline
-#   ) 
-# 
-# growth_by_phase_anno <- growth_by_phase %>% 
-#   group_by(cluster_name, phase) %>% 
-#   summarise(n_studies = sum(n_studies)) %>% 
-#   mutate(n_studies_lag = lag(n_studies),
-#          pct_growth = round(100 * (n_studies - n_studies_lag) / n_studies_lag, 1))
-# 
-# 
-# # Add midpoint year of each phase for plotting
-# phase_years <- tibble(
-#   phase = c("AR1", "AR2", "AR3", "AR4", "AR5", "AR6"),
-#   year = c(1990, 1993, 1998, 2004, 2011, 2018)
-# )
-# 
-# growth_by_phase_anno <- left_join(growth_by_phase_anno, phase_years, by = "phase")
-# growth_by_phase <- left_join(growth_by_phase, phase_years, by = "phase")
-# 
-# # Create annotation labels only for phases with lag
-# annotations <- growth_by_phase_anno %>%
-#   filter(!is.na(pct_growth)) %>%
-#   mutate(
-#     label = paste0(pct_growth, "%"),
-#     y = 130  
-#   )
-# 
-# # Final plot: normalized growth + annotations with phase-to-phase growth
-# p_g_rel <- ggplot(growth_by_phase, aes(x = year, y = norm_growth, color = Region, group = Region)) +
-#   geom_line(size = 1) +
-#   geom_point(size = 1.2) +
-#   facet_wrap(~cluster_name) +
-#   geom_text(
-#     data = annotations,
-#     aes(x = year, y = y, label = label),
-#     inherit.aes = FALSE,
-#     vjust = -0.5, size = 2.5
-#   ) +
-#   geom_vline(
-#     xintercept = c(1990.5, 1995.5, 2001.5, 2007.5, 2014.5, 2022.5),
-#     color = "grey60", linetype = "dashed", size = 0.3
-#   ) +
-#   ylim(c(0, 150)) + xlim(c(1990,2025)) +
-#   scale_color_npg() +
-#   labs(
-#     x = "Publication year",
-#     y = "Relative growth (normalized to AR1)"
-#   ) +
-#   theme_SM() +
-#   theme(
-#     axis.text.x = element_text(angle = 0, hjust = 0),
-#     legend.position = c(.35, .75)
-#   ) +
-#   guides(color = guide_legend(nrow = 3, byrow = TRUE))
-# 
-# # Print
-# p_g_rel
-# 
-# # Step 1: Assign IPCC phase labels
-# data_phase <- clust_with_topics %>%
-#   mutate(
-#     publication_year = as.numeric(publication_year),
-#     phase = case_when(
-#       publication_year < 1990 ~ "AR1",
-#       publication_year > 1990 & publication_year <= 1995 ~ "AR2",
-#       publication_year > 1995 & publication_year <= 2001 ~ "AR3",
-#       publication_year > 2001 & publication_year <= 2007 ~ "AR4",
-#       publication_year > 2007 & publication_year <= 2014 ~ "AR5",
-#       publication_year > 2014 & publication_year <= 2022 ~ "AR6",
-#       publication_year > 2022 ~ "AR7"
-#     )
-#   ) 
-# 
-# # Step 2: Compute annotation totals per cluster and phase
-# annotations <- data_phase %>%
-#   filter(!is.na(phase)) %>%
-#   group_by(phase, cluster_name) %>%
-#   summarise(total = n(), .groups = "drop") %>%
-#   mutate(
-#     x = case_when(
-#       phase == "AR1" ~ 1990,
-#       phase == "AR2" ~ 1993,
-#       phase == "AR3" ~ 1998,
-#       phase == "AR4" ~ 2004,
-#       phase == "AR5" ~ 2011,
-#       phase == "AR6" ~ 2018,
-#       phase == "AR7" ~ 2025
-#     ),
-#     y = 14000  
-#   )
-# 
-# # Step 3: Main plot with bars, vlines, and annotations
-# p_g_abs <- data_phase %>%
-#   filter(publication_year >= 1990) %>%
-#   group_by(publication_year, cluster_name, Region) %>%
-#   summarise(n_studies = n(), .groups = "drop") %>%
-#   ggplot(aes(x = publication_year, y = n_studies, fill = Region)) +
-#   geom_bar(stat = "identity", position = "stack", width = .8) +
-#   facet_wrap(~cluster_name) +
-#   # Add vertical IPCC lines (optional)
-#   geom_vline(xintercept = c(1990.5, 1995.5, 2001.5, 2007.5, 2014.5, 2022.5), color = "grey60", linetype = "dashed", size = 0.3) +
-#   # Add annotation counts
-#   geom_text(
-#     data = annotations,
-#     aes(x = x, y = y, label = total),
-#     inherit.aes = FALSE,
-#     vjust = -0.5, size = 2.5
-#   ) +
-#   ylim(c(0, 15000)) +
-#   scale_fill_npg() +
-#   labs(x = "Publication year", y = "Studies") +
-#   theme_SM() +
-#   theme(axis.text.x = element_text(angle = 0, hjust = 0),
-#         legend.position = c(.35,.7)) +
-#   guides(fill=guide_legend(nrow=3,byrow=TRUE))
-# 
-# p_growth <- ggarrange(p_g_abs, p_g_rel, ncol = 1, labels = c("a", "b"), align = "v")
-# ggsave(p_growth, file = "plots/p_growth.pdf", height = 9, width = 10) 
-# 
-# 
+
 ################################################################################
 # Cities per cluster with and without research
 ################################################################################
