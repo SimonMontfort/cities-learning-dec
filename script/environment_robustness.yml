@@ -1,0 +1,63 @@
+# Environment for the clustering scripts of the robustness checks
+# (robustness/rural_filter and robustness/appraisal): TensorFlow 2.18.0,
+# Keras 3.9.2 and NumPy 2.2.5, installed with pip.
+#
+# TensorFlow 2.18.0 declares NumPy < 2.1, so NumPy 2.2.5 cannot be listed here
+# together with it. Install it in a second step after creating the environment:
+#
+#   conda env create -f script/environment_robustness.yml
+#   conda activate cities-dec-robustness
+#   pip install numpy==2.2.5        # pip warns about the TensorFlow requirement; that is expected
+#
+# On the machine the checks were trained on (Apple M2, macOS 12.6) this
+# reproduces the stored embeddings of the rural-filter check exactly.
+# The versions are those of the environment that gave the exact match.
+name: cities-dec-robustness
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      # packages the scripts compute with (NumPy 2.2.5 follows in the second step)
+      - tensorflow==2.18.0
+      - keras==3.9.2
+      - scikit-learn==1.6.1
+      - scipy==1.15.2
+      - pandas==2.2.3
+      - pyarrow==19.0.1
+      - joblib==1.5.0
+      - threadpoolctl==3.8.0
+      - keras-tuner==1.4.8
+      - geopandas==1.2.1
+      # their dependencies, as installed in the matching environment
+      - absl-py==2.5.1
+      - astunparse==1.6.3
+      - flatbuffers==25.12.19
+      - gast==0.7.0
+      - google-pasta==0.2.0
+      - grpcio==1.86.0
+      - h5py==3.16.0
+      - kt-legacy==1.0.5
+      - libclang==18.1.1
+      - Markdown==3.11.4
+      - markdown-it-py==4.3.0
+      - mdurl==0.1.2
+      - ml-dtypes==0.4.1
+      - namex==0.1.0
+      - opt_einsum==3.4.0
+      - optree==0.20.0
+      - protobuf==5.29.6
+      - pyogrio==0.13.0
+      - pyproj==3.7.2
+      - python-dateutil==2.9.0.post0
+      - pytz==2026.6
+      - rich==15.0.0
+      - shapely==2.2.0
+      - tensorboard==2.18.0
+      - tensorboard-data-server==0.7.2
+      - tensorflow-io-gcs-filesystem==0.37.1
+      - termcolor==3.3.0
+      - tzdata==2026.6
+      - Werkzeug==3.1.9
+      - wrapt==2.5.2

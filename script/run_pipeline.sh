@@ -14,7 +14,7 @@
 # Steps run in DEPENDENCY order. This matches filename order except for 07,
 # which reads the database workbook and therefore runs after it is built.
 #
-# Python steps use the conda env "tf-dec" (script/environment_dec.yml).
+# Python steps use the conda env "cities-dec-main" (script/environment_dec_minimal.yml).
 # Override with e.g.  PYTHON_CMD="/path/to/python" script/run_pipeline.sh
 #
 # Every step is logged to logs/pipeline_<timestamp>/<step>.log.
@@ -25,7 +25,7 @@ set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SCRIPT_DIR="$REPO_ROOT/script"
-CONDA_ENV="${CONDA_ENV:-tf-dec}"
+CONDA_ENV="${CONDA_ENV:-cities-dec-main}"
 DB_XLSX="data/database/case_selection_and_literature.xlsx"
 
 # id | kind | file | group | what it does
@@ -144,7 +144,7 @@ if [ "$need_py" -eq 1 ]; then
     PY=(conda run --no-capture-output -n "$CONDA_ENV" python)
   else
     echo "ERROR: conda env '$CONDA_ENV' not found. Create it with" >&2
-    echo "         conda env create -f script/environment_dec.yml" >&2
+    echo "         conda env create -f script/environment_dec_minimal.yml" >&2
     echo "       or point PYTHON_CMD at a python that has the dependencies." >&2
     exit 1
   fi

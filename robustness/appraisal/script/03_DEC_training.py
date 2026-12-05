@@ -21,7 +21,7 @@ import pathlib
 from tensorflow.keras import backend as K
 import gc
 
-os.chdir("/Users/simon/Documents/repo/cities-learning-dec/robustness/appraisal")
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # folder of this robustness check
 
 print("Current working directory:", os.getcwd())
 

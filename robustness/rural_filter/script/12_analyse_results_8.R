@@ -15,7 +15,7 @@ R.version
 # nickname       Eye Holes  
 rm(list = ls())
 
-setwd("/Users/simon/Documents/repo/cities-learning-dec/robustness/rural_filter")
+setwd(file.path(here::here(), "robustness", "rural_filter"))  # folder of this robustness check, wherever the repo lives
 
 library(dplyr)
 library(tidyr)

@@ -17,7 +17,7 @@ R.version
 
 rm(list = ls())
 
-setwd("/Users/simon/Documents/repo/cities-learning-dec/robustness/appraisal")
+setwd(file.path(here::here(), "robustness", "rural_filter"))  # folder of this robustness check, wherever the repo lives
 
 library(dplyr)
 library(arrow)
@@ -30,7 +30,7 @@ library(openxlsx2)
 
 # oa data
 file_names <- list.files(
-  path = "/Users/simon/Documents/repo/cities-learning/data/OpenAlex/05_deduplicated",
+  path = file.path(here::here(), "data/OpenAlex/05_deduplicated"),
   pattern = "^city_works_df_NA_abstr_added_dedup_\\d+\\.csv$",
   full.names = TRUE
 )
