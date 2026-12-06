@@ -20,6 +20,7 @@ rm(list = ls())
 setwd(file.path(here::here(), "robustness", "appraisal"))  # folder of this robustness check, wherever the repo lives
 
 library(dplyr)
+library(tidyr)
 library(arrow)
 library(stringi)
 library(openxlsx2)
