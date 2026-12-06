@@ -57,11 +57,20 @@ main_mixed <- read.csv("data/clustering_results/type_main_mixed.csv") %>% select
 # OpenAlex data
 file_names <- list.files(
   path = file.path(here::here(), "data/OpenAlex/05_deduplicated"),
-  pattern = "^city_works_df_NA_abstr_added_dedup_\\d+\\.csv$",
+  pattern = "^city_works_df_NA_abstr_added_dedup_\\d+\\.parquet\\.zip$",
   full.names = TRUE
 )
-df_list <- lapply(file_names, read.csv)
-oa <- do.call(rbind, df_list)
+# Optional: Sort numerically
+file_num <- as.numeric(gsub(".*_(\\d+)\\.parquet\\.zip$", "\\1", file_names))
+file_names <- file_names[order(file_num)]
+df_list <- lapply(file_names, function(zip_path) {
+  # Extract to a temporary folder so arrow can seek/read the Parquet footer reliably
+  extracted_file <- unzip(zip_path, exdir = tempdir())
+  on.exit(unlink(extracted_file)) # Automatically delete temp file once read
+
+  read_parquet(extracted_file[1])
+})
+oa <- bind_rows(df_list)
 
 # project to robinson
 proj_robin <- "+proj=robin"
