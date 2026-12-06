@@ -89,8 +89,10 @@ conda activate cities-dec-robustness
 pip install numpy==2.2.5
 ```
 
-The last step is separate because TensorFlow 2.18.0 declares NumPy below 2.1;
-pip installs NumPy 2.2.5 with a warning, which is expected.
+The last step is separate because TensorFlow 2.18.0 declares NumPy below 2.1.
+pip prints an error about this dependency conflict ("tensorflow 2.18.0 requires
+numpy<2.1.0,>=1.26.0, but you have numpy 2.2.5") and then
+"Successfully installed numpy-2.2.5". That is expected: the install has worked.
 
 ## Reproducing the main analysis
 
