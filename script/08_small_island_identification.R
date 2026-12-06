@@ -26,7 +26,7 @@ library(tmap)
 library(units)
 library(rmapshaper)
 
-setwd("/Users/simon/Documents/repo/cities-learning-dec")
+setwd(here::here())  # repo root, wherever the repo lives
 
 
 ##########################
@@ -80,8 +80,11 @@ big_islands <- st_simplify(big_islands, dTolerance = 2000, preserveTopology = TR
 mainland <- st_simplify(mainland, dTolerance = 2000, preserveTopology = TRUE)
 
 sf_use_s2(FALSE)
-tm_shape(mainland) + tm_polygons(alpha = .5) +
-  tm_shape(big_islands) + tm_polygons(alpha = .5, col = "red") 
+# visual check only: skipped in batch runs (rendering all polygons exhausts memory)
+if (interactive()) {
+  print(tm_shape(mainland) + tm_polygons(alpha = .5) +
+    tm_shape(big_islands) + tm_polygons(alpha = .5, col = "red"))
+}
 
 ################################################################################
 # robinson projection 
@@ -105,7 +108,14 @@ mainland_with_big_islands <- bind_rows(mainland,
 
 # isolation
 nearest_idx <- st_nearest_feature(islands, mainland_with_big_islands)
-distances <- st_distance(islands, mainland_with_big_islands[nearest_idx, ], by_element = TRUE)
+# distance of each island to its nearest mainland / big island, computed one
+# landmass at a time: a single st_distance(..., by_element = TRUE) call over all
+# islands exceeds 16 GB of memory
+distances <- rep(NA_real_, nrow(islands))
+for (j in unique(nearest_idx)) {
+  sel <- which(nearest_idx == j)
+  distances[sel] <- as.numeric(st_distance(islands[sel, ], mainland_with_big_islands[j, ])[, 1])
+}
 
 isolated_islands <- islands[as.numeric(distances) > 10000, ]
 non_isolated_islands <- islands[as.numeric(distances) <= 10000, ]
@@ -119,19 +129,22 @@ mainland_with_big_non_isolated_islands <- mainland_with_big_islands %>%
 # cities intersecting isolated small islands 
 idx <- st_intersects(ghsl, isolated_islands, sparse = TRUE)
 # cities not intersecting any non-isolated, big islands or mainland  
-idy <- st_disjoint(ghsl, mainland_with_big_non_isolated_islands, sparse = TRUE)
-cities_on_isolated_island_ids <- ghsl$ID_UC_G0[lengths(idx) > 0 & lengths(idy) == nrow(mainland_with_big_non_isolated_islands)]
+idy <- st_intersects(ghsl, mainland_with_big_non_isolated_islands, sparse = TRUE)
+cities_on_isolated_island_ids <- ghsl$ID_UC_G0[lengths(idx) > 0 & lengths(idy) == 0]
 
 # look at an example
-tmap_mode("view")
 sf_use_s2(FALSE)
-tm_shape(ghsl %>%
-           mutate(geom = st_centroid(geom)) ) + tm_dots(col = "black") + 
-  tm_scale_bar() +
-  tm_shape(ghsl %>%
-             filter(ID_UC_G0 %in% cities_on_isolated_island_ids) %>% 
-             mutate(geom = st_centroid(geom)) ) + tm_dots(col = "yellow") + 
-  tm_scale_bar()
+# visual check only: skipped in batch runs
+if (interactive()) {
+  tmap_mode("view")
+  print(tm_shape(ghsl %>%
+             mutate(geom = st_centroid(geom)) ) + tm_dots(col = "black") + 
+    tm_scale_bar() +
+    tm_shape(ghsl %>%
+               filter(ID_UC_G0 %in% cities_on_isolated_island_ids) %>% 
+               mutate(geom = st_centroid(geom)) ) + tm_dots(col = "yellow") + 
+    tm_scale_bar())
+}
 
 not_islands_city_ids <- c(4870, 5060, # Mayanmar
                         6738, 6843, 7251, 7216, 7240, 6996 # Bangladesh

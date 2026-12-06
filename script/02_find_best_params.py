@@ -21,7 +21,7 @@ import pathlib
 from tensorflow.keras import backend as K
 import gc
 
-os.chdir("/Users/simon/Documents/repo/cities-learning-dec")
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # repo root
 
 print("Current working directory:", os.getcwd())
 

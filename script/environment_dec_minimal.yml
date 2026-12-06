@@ -1,0 +1,59 @@
+# Environment for the clustering scripts (02-05) of the main analysis.
+#
+# On the machine the paper's results were trained on (Apple M2, macOS 12.6)
+# this environment reproduces the stored autoencoder embeddings exactly.
+# All Python packages are installed with pip, as they were for the original
+# training; the versions are those of the environment that gave the exact match.
+#
+# The robustness checks under robustness/ use TensorFlow 2.18.0 and NumPy 2.2.5
+# instead: script/environment_robustness.yml.
+name: cities-dec-main
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      # packages the scripts compute with
+      - tensorflow==2.19.0
+      - keras==3.9.2
+      - numpy==2.1.3
+      - scikit-learn==1.6.1
+      - scipy==1.15.2
+      - pandas==2.2.3
+      - pyarrow==19.0.1
+      - joblib==1.5.0
+      - threadpoolctl==3.8.0
+      - keras-tuner==1.4.8
+      - geopandas==1.2.1
+      # their dependencies, as installed in the matching environment
+      - absl-py==2.5.1
+      - astunparse==1.6.3
+      - flatbuffers==25.12.19
+      - gast==0.7.0
+      - google-pasta==0.2.0
+      - grpcio==1.86.0
+      - h5py==3.16.0
+      - kt-legacy==1.0.5
+      - libclang==18.1.1
+      - Markdown==3.11.4
+      - markdown-it-py==4.3.0
+      - mdurl==0.1.2
+      - ml_dtypes==0.7.0
+      - namex==0.1.0
+      - opt_einsum==3.4.0
+      - optree==0.20.0
+      - protobuf==5.29.6
+      - pyogrio==0.13.0
+      - pyproj==3.7.2
+      - python-dateutil==2.9.0.post0
+      - pytz==2026.6
+      - rich==15.0.0
+      - shapely==2.2.0
+      - tensorboard==2.19.0
+      - tensorboard-data-server==0.7.2
+      - tensorflow-io-gcs-filesystem==0.37.1
+      - termcolor==3.3.0
+      - tzdata==2026.6
+      - Werkzeug==3.1.9
+      - wrapt==2.5.2

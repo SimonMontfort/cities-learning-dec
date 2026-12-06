@@ -195,10 +195,10 @@ def summarize_clustering_results(results, ghs_ids, n_clusters, dir=None):
 
 
 if __name__ == "__main__":
-    os.chdir("/Users/simon/Documents/repo/cities-learning-dec")
+    os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # repo root
 
     n_runs = 50
-    cities_clean_scaled_df = pd.read_parquet("data/clustering_data_clean/GHS_UCDB_2024_preproc_2025_04_09_uci_and_nan_imputation_scaled.parquet")
+    cities_clean_scaled_df = pd.read_parquet("data/clustering_data_clean/GHS_UCDB_2024_preproc_2025_04_09_uci_and_nan_imputation_add_vars_included_scaled.parquet")
     ghs_ids = cities_clean_scaled_df["GHS_urban_area_id"].values
     performance_scores = pd.read_csv("data/clustering_results/raw_clustering_scores.csv")
 

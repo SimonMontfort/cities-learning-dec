@@ -29,7 +29,7 @@ library(ggsci)
 library(scales)
 library(ggpubr)
 
-setwd("/Users/simon/Documents/repo/cities-learning-dec")
+setwd(here::here())  # repo root, wherever the repo lives
 
 theme_set(
   theme_light() +   

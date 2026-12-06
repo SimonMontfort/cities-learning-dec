@@ -1,7 +1,7 @@
 R.version
 rm(list = ls())
 
-setwd("/Users/simon/Documents/repo/cities-learning-dec")
+setwd(here::here())  # repo root, wherever the repo lives
 
 library(tidyverse)
 library(broom)

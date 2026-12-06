@@ -2,7 +2,7 @@ library(tidyverse)
 library(sf)
 
 # ── Data ──────────────────────────────────────────────────────────────────────
-setwd("/Users/simon/Documents/repo/cities-learning-dec")
+setwd(here::here())  # repo root, wherever the repo lives
 
 types <- readxl::read_xlsx("data/database/data_base_clean.xlsx", sheet = 2)
 

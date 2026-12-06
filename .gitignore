@@ -1,3 +1,7 @@
 robustness/appraisal/script/ghsl-validation/.venv/
 robustness/appraisal/script/ghsl-validation/.venv/
 config_local.py
+logs/
+
+# local Python environment of the GHSL appraisal tool
+robustness/appraisal/script/ghsl-validation/ghsl-appraisal/

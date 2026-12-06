@@ -15,7 +15,7 @@ R.version
 # nickname       Eye Holes  
 rm(list = ls())
 
-setwd("/Users/simon/Documents/repo/cities-learning-dec")
+setwd(here::here())  # repo root, wherever the repo lives
 
 library(dplyr)
 library(tidyr)
@@ -47,7 +47,7 @@ ghsl <- read_sf("data/GHS_UCDB_GLOBE_R2024A_V1_0/GHS_UCDB_GLOBE_R2024A_small.gpk
 ghsl_clean <- read_parquet("data/clustering_data_clean/GHS_UCDB_2024_preproc_2025_04_09_uci_and_nan_imputation_add_vars_included+.parquet")
 
 world <- ne_countries(scale = "medium", returnclass = "sf")
-bb <- ne_download(type = "wgs84_bounding_box", category = "physical", returnclass = "sf") 
+bb <- st_read("data/natural_earth/ne_110m_wgs84_bounding_box.shp", quiet = TRUE)  # Natural Earth bounding box, stored in the repo (was: ne_download) 
 
 # oa data
 oa <- readxl::read_xlsx("data/database/case_selection_and_literature.xlsx", sheet = 3)
@@ -67,6 +67,8 @@ write.csv(clean_places, "data/geoparser/clean_places_augmented_dedup.csv")
 n_studies_per_city <- clean_places %>% 
   group_by(city_id) %>% 
   summarise(n_studies = n())
+
+write.csv(n_studies_per_city, "data/case_study_count/n_studies_per_city.csv", row.names = FALSE)
 
 # ipcc regions
 ipcc_regions <- st_read("data/IPCC-WGI-reference-regions-v4_shapefile/IPCC-WGI-reference-regions-v4.shp")
@@ -381,7 +383,7 @@ library(see)
 p_emissions_box <- ggplot(emmissions_box_dat, aes(x = cluster_name, y = odiac_norm, fill = median_odiac)) +
   geom_hline(yintercept = median(median_data$median_odiac, na.rm = TRUE), lty = 3, col = "grey50") +
   geom_violinhalf(outliers = FALSE, trim = TRUE, 
-                  side = "l",
+                  side = "left",
                   alpha = 0.6, 
                   lwd = 0.2, 
                   flip = TRUE
@@ -793,6 +795,7 @@ boot_fun <- function(data, indices) {
 }
 library(boot)
 
+set.seed(42)  # make the bootstrap reproducible across runs
 boot_results <- boot(desc_geo_exlc, boot_fun, R = 5000)
 
 boot_df <- data.frame(boot_vals = boot_results$t)
