@@ -47,7 +47,7 @@ ghsl <- read_sf("data/GHS_UCDB_GLOBE_R2024A_V1_0/GHS_UCDB_GLOBE_R2024A_small.gpk
 ghsl_clean <- read_parquet("data/clustering_data_clean/GHS_UCDB_2024_preproc_2025_04_09_uci_and_nan_imputation_add_vars_included+.parquet")
 
 world <- ne_countries(scale = "medium", returnclass = "sf")
-bb <- ne_download(type = "wgs84_bounding_box", category = "physical", returnclass = "sf") 
+bb <- st_read(file.path(here::here(), "data/natural_earth/ne_110m_wgs84_bounding_box.shp"), quiet = TRUE)  # Natural Earth bounding box, stored in the repo (was: ne_download) 
 
 oa <- readxl::read_xlsx("data/case_selection/case_selection_and_literature.xlsx", sheet = 2)
 

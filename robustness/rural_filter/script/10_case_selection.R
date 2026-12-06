@@ -42,7 +42,7 @@ ghsl_clean <- read_parquet("data/clustering_data_clean/GHS_UCDB_2024_preproc_202
 
 # world data
 world <- ne_countries(scale = "medium", returnclass = "sf")
-bb <- ne_download(type = "wgs84_bounding_box", category = "physical", returnclass = "sf") 
+bb <- st_read(file.path(here::here(), "data/natural_earth/ne_110m_wgs84_bounding_box.shp"), quiet = TRUE)  # Natural Earth bounding box, stored in the repo (was: ne_download) 
 
 # IPCC data
 cites_ipcc_regions <- read.csv("data/IPCC-WGII-continental-regions_shapefile/cities_ids_with_ipcc_regions.csv")  %>% as_tibble()

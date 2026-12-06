@@ -46,7 +46,7 @@ extreme <- readxl::read_excel("data/extreme_events/extreme_events_codebook.xlsx"
 
 # world data
 world <- ne_countries(scale = "medium", returnclass = "sf")
-bb <- ne_download(type = "wgs84_bounding_box", category = "physical", returnclass = "sf") 
+bb <- st_read("data/natural_earth/ne_110m_wgs84_bounding_box.shp", quiet = TRUE)  # Natural Earth bounding box, stored in the repo (was: ne_download) 
 
 # IPCC data
 cites_ipcc_regions <- read.csv("data/IPCC-WGII-continental-regions_shapefile/cities_ids_with_ipcc_regions.csv")  %>% as_tibble()
